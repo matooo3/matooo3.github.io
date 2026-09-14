@@ -1,0 +1,89 @@
+{
+  "captured": "2026-09-14",
+  "repositories": [
+    {
+      "language": "Python",
+      "name": "BeMaMaJa-Search-Engine/BeMaMaJa-Search-Engine",
+      "private": false,
+      "url": "https://github.com/BeMaMaJa-Search-Engine/BeMaMaJa-Search-Engine"
+    },
+    {
+      "language": "Jupyter Notebook",
+      "name": "3d-reconstruction",
+      "private": true,
+      "url": "#project-3d-reconstruction"
+    },
+    {
+      "language": "JavaScript",
+      "name": "matooo3/card-manager",
+      "private": false,
+      "url": "https://github.com/matooo3/card-manager"
+    },
+    {
+      "language": "TypeScript",
+      "name": "agent-ui",
+      "private": true,
+      "url": "#project-agent-ui"
+    },
+    {
+      "language": "JavaScript",
+      "name": "matooo3/Gem-calculator-coc-",
+      "private": false,
+      "url": "https://github.com/matooo3/Gem-calculator-coc-"
+    },
+    {
+      "language": "Python",
+      "name": "hockey-rl",
+      "private": true,
+      "url": "#project-hockey-rl"
+    },
+    {
+      "language": "HTML",
+      "name": "matooo3/matooo3.github.io",
+      "private": false,
+      "url": "https://github.com/matooo3/matooo3.github.io"
+    },
+    {
+      "language": "JavaScript",
+      "name": "matooo3/NutriPilot",
+      "private": false,
+      "url": "https://github.com/matooo3/NutriPilot"
+    },
+    {
+      "language": "JavaScript",
+      "name": "matooo3/Pencil2Pixel",
+      "private": false,
+      "url": "https://github.com/matooo3/Pencil2Pixel"
+    },
+    {
+      "language": "JavaScript",
+      "name": "matooo3/RepCounter",
+      "private": false,
+      "url": "https://github.com/matooo3/RepCounter"
+    },
+    {
+      "language": "Java",
+      "name": "speech-to-text",
+      "private": true,
+      "url": "#project-speech-to-text"
+    },
+    {
+      "language": "Python",
+      "name": "chest-x-ray",
+      "private": true,
+      "url": "#project-chest-x-ray"
+    },
+    {
+      "language": "Dart",
+      "name": "MyLifeGraph/MyLifeGraph",
+      "private": false,
+      "url": "https://github.com/MyLifeGraph/MyLifeGraph"
+    },
+    {
+      "language": "C#",
+      "name": "zaryar/AquaDefender",
+      "private": false,
+      "url": "https://github.com/zaryar/AquaDefender"
+    }
+  ]
+}
