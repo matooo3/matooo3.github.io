@@ -105,6 +105,7 @@
   "allowedChanges": [
     "Egg/index.html",
     "RepCounter/index.html",
+    "RepCounter/readme.md",
     "RepCounter/scripts/script.js",
     "RepCounter/scripts/storage.js",
     "RepCounter/settings.html",

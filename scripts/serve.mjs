@@ -11,6 +11,7 @@ const localNames = ['localhost', '127.0.0.1', '::1'];
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json',
+  '.apk': 'application/vnd.android.package-archive',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4'
 };
@@ -23,6 +24,7 @@ function publicPath(pathname) {
   if (/^\/(?:artifacts|node_modules|scripts)(?:\/|$)/i.test(decoded)) return null;
   if (decoded.endsWith('.json') && !['/data/archive-manifest.json', '/archiv/connect/manifest.json'].includes(decoded)) return null;
   if (/^\/data\//i.test(decoded) && decoded !== '/data/archive-manifest.json') return null;
+  if (decoded.endsWith('.apk') && !/^\/downloads\/(RepCounter|GemCalculator)\.apk$/.test(decoded)) return null;
 
   const path = resolve(root, '.' + decoded);
   // Check the filesystem target as well, including Windows directory junctions.
@@ -40,6 +42,7 @@ function sendFile(req, res, path) {
     res.writeHead(404).end();
     return;
   }
+  if (extname(path) === '.apk') res.setHeader('Content-Disposition', 'attachment');
   res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size });
   if (req.method === 'HEAD') res.end();
   else createReadStream(path).on('error', () => res.destroy()).pipe(res);

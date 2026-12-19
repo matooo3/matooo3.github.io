@@ -96,7 +96,7 @@ export const projects = [
     "description": "Wiederholungen zählen, Trainingszeit messen und beim Satz bleiben. Eines meiner ersten Web- und Android-Projekte.",
     "demo": "archiv/RepCounter/index.html",
     "demoLabel": "App öffnen",
-    "download": "https://www.webintoapp.com/store/176968",
+    "download": "downloads/RepCounter.apk",
     "featured": true,
     "visual": "reps",
     "featureOrder": 12
@@ -156,7 +156,7 @@ export const projects = [
     "description": "Magische Items vergleichen: Welcher Kauf spart die meiste Zeit pro eingesetztem Gem?",
     "demo": "archiv/gemCalculator/index.html",
     "demoLabel": "Rechner öffnen",
-    "download": "https://www.webintoapp.com/store/183552",
+    "download": "downloads/GemCalculator.apk",
     "visual": "gems"
   },
   {

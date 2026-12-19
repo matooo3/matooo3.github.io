@@ -3,7 +3,8 @@
 ## Build and preservation
 
 - `npm run build` generates complete English and German pages with 18 individual projects and 10 legacy redirects.
-- `npm test` checks 57 archived files. It compares 41 unchanged originals, eight pages with metadata changes, three files with precise path repairs and five reviewed files pinned by checksum.
+- `npm test` checks 57 archived files. It compares 40 unchanged originals, seven pages with metadata changes, three files with precise path repairs and seven reviewed files pinned by checksum.
+- The test checks the Android download targets on the English and German homepages, both galleries and the archived homepage. It verifies both APKs against `downloads/SHA256SUMS.txt`. The Android build separately verifies signing and alignment.
 - The project inventory includes nine public repositories and five private entries. Private entries expose only portfolio IDs, languages and visibility flags. The verifier checks project destinations and new-tab link attributes.
 - The verifier checks content security and referrer policies, archive indexing directives, service worker paths and allowed link schemes.
 - Local links, assets, bilingual deep links, language metadata and dark defaults are checked automatically.

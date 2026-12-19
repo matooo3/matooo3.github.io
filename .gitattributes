@@ -1,0 +1,9 @@
+# Keep content hashes and generated pages stable across Windows and Unix.
+/*.css text eol=lf
+/*.js text eol=lf
+*.html text eol=lf
+/data/archive-manifest.json text eol=lf
+# Preserve the mixed original line endings used by archive checks and APK assets.
+/archiv/** -text !eol
+/downloads/*.apk binary
+/downloads/SHA256SUMS.txt text eol=lf

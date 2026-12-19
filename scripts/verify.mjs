@@ -19,6 +19,8 @@ const replacements = {
 // Pin the reviewed versions of the security fixes just as strictly as the
 // original files. The manifest alone cannot exempt another file from checks.
 const securedFiles = {
+  'index.html': 'bb03316e2125dbd42667edbd9d4cfb34109bf8588879ac41bd6875009b636521',
+  'RepCounter/readme.md': 'f2917c37c84c747b72294005d6be82335f9a93d35849483f28b72d88f3ca15dd',
   'RepCounter/scripts/storage.js': '4a06b4d3b1e6e1bdd076fef7ae1a0a26a5da8ff1e5ac3a830e3d56f4258c8964',
   'RepCounter/scripts/script.js': 'd6fc4c0a1f2f6535313ea5274d86ea69d37befd7a750c4777fd0dd7f3ee29662',
   'card-manager/index.html': '76cc38b5ca172426583442cd31ac14db0deeb289f602a65784356971d1ab87c5',
@@ -85,13 +87,28 @@ const files = filesIn('.');
 const projectPages = new Set(['./index.html', './de/index.html', './projects/index.html', './de/projects/index.html']);
 const approvedTargets = new Set([
   ...snapshot.repositories.filter(repo => !repo.private).map(repo => repo.url),
-  'https://my-life-graph-mu.vercel.app', 'https://kozlowskixy.itch.io/aquadefender',
-  'https://www.webintoapp.com/store/176968', 'https://www.webintoapp.com/store/183552'
+  'https://my-life-graph-mu.vercel.app', 'https://kozlowskixy.itch.io/aquadefender'
 ]);
+const apkFiles = new Map([['RepCounter', 'RepCounter.apk'], ['Gem Calculator', 'GemCalculator.apk']]);
+const checksums = readFileSync('downloads/SHA256SUMS.txt', 'utf8').trim().split(/\r?\n/);
+assert.equal(checksums.length, apkFiles.size);
+for (const [title, name] of apkFiles) {
+  const project = projects.find(p => p.name === title);
+  assert.equal(project?.download, 'downloads/' + name);
+  const apk = readFileSync(project.download);
+  assert.equal(apk.readUInt32LE(0), 0x04034b50, `Invalid APK file: ${name}`);
+  const digest = createHash('sha256').update(apk).digest('hex');
+  assert.ok(checksums.includes(digest + '  ' + name), `APK checksum mismatch: ${name}`);
+}
 let checkedLinks = 0;
 const ignoredOldFragments = [];
 for (const file of files.filter(path => path.endsWith('.html'))) {
   const text = readFileSync(file, 'utf8');
+  if (projectPages.has(file) || file === './archiv/index.html') {
+    for (const filename of apkFiles.values()) {
+      assert.ok(text.includes('/' + filename + '" download="' + filename + '"'), `Missing ${filename} in ${file}`);
+    }
+  }
   if (projectPages.has(file)) {
     assert.ok(!text.includes('noindex'), `Portfolio indexing disabled in ${file}`);
     for (const project of projects.filter(p => p.private)) {

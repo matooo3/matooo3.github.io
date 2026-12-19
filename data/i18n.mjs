@@ -148,7 +148,7 @@ const translations = new Map(Object.entries({
   'Ein Gedanke.': 'A thought.', 'Einfach gesagt.': 'Simply spoken.', 'Sprache wird Text': 'Speech becomes text',
   'Projekt öffnen': 'Open project', 'Projektwebsite': 'Project website', 'App öffnen': 'Open app',
   'Rechner öffnen': 'Open calculator', 'Timer öffnen': 'Open timer', 'Demo öffnen': 'Open demo', 'Entwurf öffnen': 'Open concept',
-  'Alte Version öffnen': 'Open original version', 'Android-Download': 'Android download', 'Privater Code': 'Private source', 'Privat': 'Private',
+  'Alte Version öffnen': 'Open original version', 'APK herunterladen': 'Download APK', 'Privater Code': 'Private source', 'Privat': 'Private',
   'Alle Projekte entdecken': 'Explore all projects', 'DER MENSCH DAHINTER': 'THE PERSON BEHIND THE CODE',
 
   "Viele meiner Projekte entstehen, weil mir im Alltag eine passende App oder eine bestimmte Funktion fehlt. Dann baue ich sie selbst.": "Many of my projects start because I need an app or a feature that I can’t find. So I build it myself.",

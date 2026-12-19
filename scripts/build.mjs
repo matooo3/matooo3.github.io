@@ -41,7 +41,13 @@ function actions(project) {
   if (project.demo) links.push(anchor(project.demo, `${esc(project.demoLabel || 'Projekt öffnen')} ${icon('arrow-up-right')}`, 'text-link'));
   if (project.repo && !project.private) links.push(anchor(`https://github.com/${project.repo}`, `Code ${icon('github-logo')}`, 'text-link'));
   if (project.private) links.push(`<span class="private-code">Privater Code</span>`);
-  if (project.download) links.push(anchor(project.download, `Android-Download ${icon('arrow-up-right')}`, 'text-link'));
+  if (project.download) {
+    if (!/^downloads\/(RepCounter|GemCalculator)\.apk$/.test(project.download)) {
+      throw new Error(`Invalid Android download for ${project.name}`);
+    }
+    const file = project.download.split('/')[1];
+    links.push(`<a class="text-link" href="${project.download}" download="${file}">APK herunterladen ${icon('arrow-down')}</a>`);
+  }
   return links.join('');
 }
 function caseStudy(project) {
@@ -170,7 +176,7 @@ for (const path of oldFiles.filter(file => file.endsWith('.html') && file !== 'i
   redirects.push({ from: path, to: `archiv/${path}` });
 }
 const allowedChanges = oldFiles.filter(path => path.endsWith('.html') ||
-  ['connect/manifest.json', 'serviceworker.js', 'card-manager/script.js',
+  ['connect/manifest.json', 'serviceworker.js', 'card-manager/script.js', 'RepCounter/readme.md',
    'RepCounter/scripts/storage.js', 'RepCounter/scripts/script.js'].includes(path));
 const addedHelpers = ['archive-worker.js', 'fuel-icons.css'];
 writeFileSync('data/archive-manifest.json', JSON.stringify({
