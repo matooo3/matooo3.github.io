@@ -250,7 +250,7 @@
       const qr = '<svg viewBox="0 0 29 29" fill="currentColor"><path d="M2 2h7v7H2zm18 0h7v7h-7zM2 20h7v7H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 4h3v3H4zm18 0h3v3h-3zM4 22h3v3H4zM12 2h3v5h-3zm0 8h5v3h-5zm7 2h3v5h-3zm5 0h3v3h-3zM2 12h5v3H2zm7 3h4v4H9zm5 6h3v6h-3zm6-2h3v3h-3zm4 5h3v3h-3zm-5 0h3v3h-3zM3 17h3v2H3z"/></svg>';
       const cards = [
         [t('Fitness card', 'Fitnesskarte'), '<div class="wallet-fitness"><b>FIT / CLUB</b><span>MEMBER</span><i></i></div>'],
-        [t('Bank card', 'Bankkarte'), '<div class="wallet-bank"><span>DEMO BANK</span><i></i><b>•••• &nbsp; •••• &nbsp; ••••</b></div>'],
+        [t('Library card', 'Bibliothekskarte'), '<div class="wallet-library"><span>CITY LIBRARY</span><i></i><b>ABC · 012345</b></div>'],
         [t('QR card', 'QR-Karte'), `<div class="wallet-qr">${qr}<span>DEMO / PASS</span></div>`]
       ];
       const stack = find('.collection-stack');

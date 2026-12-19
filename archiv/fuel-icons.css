@@ -1,0 +1,18 @@
+/* Local replacements for the Fuel page's icon kit. */
+.fas {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.fa-sun { --icon: url('../assets/icons/sun.svg'); }
+.fa-moon { --icon: url('../assets/icons/moon.svg'); }
+.fa-code { --icon: url('../assets/icons/github-logo.svg'); }
+.fa-rocket { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill-rule='evenodd' d='M8 9Q14 1 23 1q0 9-8 15l-1 5-5 2 1-5-4-4-5 1 2-5zm9-4a2 2 0 1 0 0 4 2 2 0 1 0 0-4M2 22q0-5 5-5 0 5-5 5'/></svg>"); }
+.fa-utensils { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 1h2v7h1V1h2v7h1V1h2v8q0 2-2.5 3v11h-3V12Q3 11 3 9zm14 14h-3Q14 2 20 1v22h-3z'/></svg>"); }
+.fa-shopping-cart { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1 2h5l1 3h16l-3 10H9l.5 2H20v2H8L4 4H1z'/><circle cx='10' cy='21.5' r='1.8'/><circle cx='18' cy='21.5' r='1.8'/></svg>"); }
+.fa-mobile-alt { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='1.5' width='14' height='21' rx='2' fill='none' stroke='black' stroke-width='3'/><path d='M10 18h4v2h-4z'/></svg>"); }

@@ -78,10 +78,26 @@ filterProjects();
 filters.forEach(filter => filter.addEventListener('click', () => { category = filter.dataset.filter; filterProjects(); }));
 search.addEventListener('input', filterProjects);
 document.querySelector('#reset-filters').addEventListener('click', () => { category = 'all'; search.value = ''; filterProjects(); search.focus(); });
-function revealProjectHash() {
+// Match old bookmarks locally without embedding private GitHub paths in the page.
+// The keys are SHA-256 digests of the original fragment IDs (without the #).
+const previousProjectIds = {
+  'URT1G14LKfUgNZ3BvK2DerT/wzNaEO6042A3L/U5kQI=': 'project-3d-reconstruction',
+  'WA6qRx1CaONqDvIqSHxVmc3TOg1+l5jQawVjZLqRew0=': 'project-agent-ui',
+  'mtgNy0+4RFG+luJwkjUMfRfUF3YdigiYO2a1Dud5NgE=': 'project-hockey-rl',
+  '5yBZ0uiMZc6os1uXcPQ+cRMB8Zm4zzxcYYqRBQtKNtI=': 'project-speech-to-text',
+  'LBw163Hys1Vl63H5Yqzt1tPVqlBncz0rgP6mtJ6Pb7I=': 'project-chest-x-ray'
+};
+async function revealProjectHash() {
   const id = location.hash.slice(1);
   if (!id.startsWith('project-')) return;
-  const row = document.getElementById(id);
+  let row = document.getElementById(id);
+  if (!row && id.length <= 128 && globalThis.crypto?.subtle) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id));
+    const currentId = previousProjectIds[btoa(String.fromCharCode(...new Uint8Array(bytes)))];
+    if (!currentId || location.hash.slice(1) !== id) return;
+    row = document.getElementById(currentId);
+    if (row) history.replaceState(history.state, '', '#' + currentId);
+  }
   if (!row || !(row.classList.contains('project-row') || row.classList.contains('gallery-card'))) return;
   category = 'all'; search.value = ''; filterProjects(); row.open = true;
   requestAnimationFrame(() => row.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));

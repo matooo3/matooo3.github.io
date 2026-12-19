@@ -1,10 +1,11 @@
-# Verification — 2026-09-15
+# Verification
 
 ## Build and preservation
 
 - `npm run build` generates complete English and German pages with 18 individual projects and 10 legacy redirects.
-- `npm test` verifies all 57 original files against the baseline: 54 remain byte-identical, three permit only documented path repairs.
-- The repository inventory contains exactly the 14 explicitly listed project repositories. No additional repository collections are imported.
+- `npm test` checks 57 archived files. It compares 41 unchanged originals, eight pages with metadata changes, three files with precise path repairs and five reviewed files pinned by checksum.
+- The project inventory includes nine public repositories and five private entries. Private entries expose only portfolio IDs, languages and visibility flags. The verifier checks project destinations and new-tab link attributes.
+- The verifier checks content security and referrer policies, archive indexing directives, service worker paths and allowed link schemes.
 - Local links, assets, bilingual deep links, language metadata and dark defaults are checked automatically.
 
 ## Browser coverage
@@ -17,6 +18,6 @@ Agentic Engineering includes autonomous app development, Codex, Grok Build, Clau
 
 ## Archive limitations
 
-Original placeholder links, dynamic hash routes, external services and animations are retained. The previous browser checks covered the archived timers, RepCounter, Card Manager, Gem Calculator and Connect navigation. Third-party availability is outside the preservation guarantee.
+Original placeholder links, dynamic hash routes and animations are retained. The Fuel page links to the public project in place of its old demo host. Browser checks cover the archived timers, RepCounter, Card Manager, Gem Calculator and Connect navigation. Third-party availability is outside the preservation guarantee.
 
 Local evidence and privacy-review notes are kept under ignored `artifacts/`, not in the public source tree.

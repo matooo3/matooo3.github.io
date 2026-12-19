@@ -1,4 +1,6 @@
-// Curated project summaries; private repositories remain private.
+// Public display IDs keep private repository paths out of links and search.
+export const projectKey = project => project.id || project.repo || project.name;
+
 export const projects = [
   {
     "repo": "MyLifeGraph/MyLifeGraph",
@@ -52,7 +54,7 @@ export const projects = [
     "featureOrder": 2
   },
   {
-    "repo": "speech-to-text",
+    "id": "speech-to-text",
     "name": "Yapp AI",
     "category": "ai",
     "tags": [
@@ -100,7 +102,7 @@ export const projects = [
     "featureOrder": 12
   },
   {
-    "repo": "chest-x-ray",
+    "id": "chest-x-ray",
     "name": "Zero-Shot Chest X-Ray",
     "category": "ai",
     "tags": [
@@ -116,7 +118,7 @@ export const projects = [
     "detail": "Forschungsprojekt zur Zero-Shot-Multi-Label-Klassifikation mit BioMedCLIP und MedCLIP auf CheXpert, NIH ChestX-ray14 und PadChest. Wir verglichen positive und negative Prompts, LLM-generierte Beschreibungen und kombinierte Strategien. Die Auswertung zeigt: Der Nutzen einer Prompt-Strategie hängt stark von Modell und Datensatz ab."
   },
   {
-    "repo": "agent-ui",
+    "id": "agent-ui",
     "name": "Agent UI",
     "category": "web",
     "tags": [
@@ -138,7 +140,7 @@ export const projects = [
       "JavaScript",
       "Local Storage"
     ],
-    "description": "Fitness-, Bank- und QR-Karten als Bilder in eigenen Kategorien hinterlegen und auf dem Handy griffbereit halten. Lokal im Browser gespeichert.",
+    "description": "Eine Demo für Fitness- und QR-Karten. Bilder lassen sich benennen, lokal im Browser speichern und wieder aufrufen.",
     "demo": "archiv/card-manager/index.html",
     "demoLabel": "App öffnen",
     "visual": "cards"
@@ -173,7 +175,7 @@ export const projects = [
     "demoLabel": "Spiel testen"
   },
   {
-    "repo": "hockey-rl",
+    "id": "hockey-rl",
     "name": "Hockey RL Agents",
     "category": "ai",
     "tags": [
@@ -189,7 +191,7 @@ export const projects = [
     "featureOrder": 8
   },
   {
-    "repo": "3d-reconstruction",
+    "id": "3d-reconstruction",
     "name": "3D-Rekonstruktion mit Gaussian Splatting",
     "category": "ai",
     "tags": [

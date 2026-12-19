@@ -1,19 +1,9 @@
-// Save Settings of settings.html
+// Applying the saved theme calls saveSettings() during initialization.
+let settingsLoaded = false;
 function saveSettings() {
-    
-    // Save Settings-Menu in localStorage:
+    if (!settingsLoaded) return;
     localStorage.setItem('sound', soundIsOn);
     localStorage.setItem('theme', theme);
-    
-    // #TODO (still Bugging)
-    // // save timer data:
-    // currentTimer = {timer: timer, seconds: seconds, minutes: minutes, timerStarted: timerStarted};
-    // // because string
-    // localStorage.setItem('timer', JSON.stringify(currentTimer));
-
-    // save counter data:
-    localStorage.setItem('counter', counter);
-
 }
 
 // main load-function:
@@ -21,9 +11,8 @@ function loadSettings() {
     // load Settings-Menu:
     loadSound();
     loadTheme();
-    loadLockedButtons();
-    // loadTimerData(); #TODO (still Bugging)
-    loadCounterData();
+    if (document.getElementById('soundOn')) loadLockedButtons();
+    settingsLoaded = true;
 }
 
 function loadSound() {
@@ -64,9 +53,11 @@ function loadLockedButtons(){
 // }
 
 function loadCounterData() {
+    const display = document.getElementById('reps');
+    if (!display) return;
     counter = parseInt(localStorage.getItem('counter'));
     if(isNaN(counter)) {
         counter = 0;
     }
-    reps.innerHTML = counter; 
+    display.textContent = counter;
 }

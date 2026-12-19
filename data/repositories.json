@@ -8,10 +8,9 @@
       "url": "https://github.com/BeMaMaJa-Search-Engine/BeMaMaJa-Search-Engine"
     },
     {
-      "language": "Jupyter Notebook",
-      "name": "3d-reconstruction",
+      "id": "3d-reconstruction",
       "private": true,
-      "url": "#project-3d-reconstruction"
+      "language": "Jupyter Notebook"
     },
     {
       "language": "JavaScript",
@@ -20,10 +19,9 @@
       "url": "https://github.com/matooo3/card-manager"
     },
     {
-      "language": "TypeScript",
-      "name": "agent-ui",
+      "id": "agent-ui",
       "private": true,
-      "url": "#project-agent-ui"
+      "language": "TypeScript"
     },
     {
       "language": "JavaScript",
@@ -32,10 +30,9 @@
       "url": "https://github.com/matooo3/Gem-calculator-coc-"
     },
     {
-      "language": "Python",
-      "name": "hockey-rl",
+      "id": "hockey-rl",
       "private": true,
-      "url": "#project-hockey-rl"
+      "language": "Python"
     },
     {
       "language": "HTML",
@@ -62,16 +59,14 @@
       "url": "https://github.com/matooo3/RepCounter"
     },
     {
-      "language": "Java",
-      "name": "speech-to-text",
+      "id": "speech-to-text",
       "private": true,
-      "url": "#project-speech-to-text"
+      "language": "Java"
     },
     {
-      "language": "Python",
-      "name": "chest-x-ray",
+      "id": "chest-x-ray",
       "private": true,
-      "url": "#project-chest-x-ray"
+      "language": "Python"
     },
     {
       "language": "Dart",

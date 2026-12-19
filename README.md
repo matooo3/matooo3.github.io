@@ -1,6 +1,6 @@
 # Matze — Portfolio
 
-A responsive, bilingual English/German portfolio for GitHub Pages. Static HTML, CSS and JavaScript; no runtime dependencies, analytics, backend or external font requests.
+The English and German portfolio pages use static HTML, CSS, JavaScript and local fonts. Two older pages in the archive still use Google Fonts.
 
 - Portfolio (English, default): https://matooo3.github.io/
 - German: https://matooo3.github.io/de/
@@ -18,32 +18,36 @@ npm test
 npm run dev -- --port 4173
 ```
 
-Open http://localhost:4173. The server serves the actual committed files and mimics static directory redirects. GitHub Pages serves the repository root on `main`; `.nojekyll` prevents Jekyll from interpreting the archived files.
+Open http://127.0.0.1:4173. The preview listens on the loopback interface by default and serves the site's pages and assets. GitHub Pages serves the repository root on `main`, including tracked source and metadata. `.nojekyll` prevents Jekyll from interpreting the archived files.
 
 ## Editing
 
 - `data/projects.mjs`: curated project names, descriptions, tags, visibility and links.
 - `data/repositories.json`: explicitly approved repository inventory dated 2026-09-14. No source code or credentials from other repositories are copied here.
-- `scripts/snapshot-repositories.mjs`: refreshes metadata only for the already approved inventory; it never imports additional account repositories automatically.
+- `scripts/snapshot-repositories.mjs` refreshes the nine approved public repositories. It skips private projects and stops if a public repository becomes private.
 - `scripts/build.mjs`: generates `index.html`, legacy redirect stubs and the archive manifest. Run after changing content, and commit the generated HTML.
 - `data/i18n.mjs`: English copy and the language control. The build emits complete English and German HTML, including metadata and accessible labels. The archive is preserved in its original language.
 - `styles.css`: responsive layout and light/dark themes.
 - `app.js`: progressive enhancements: search, category filters, project details, navigation, copy email and theme persistence. Dark mode is the default; the theme icon shows the current mode. An explicitly chosen mode persists across both languages.
 - `assets/`: local fonts, licensed icons, project imagery and generated hero illustration. See `ASSETS.md`.
 
-The project directory lists 18 projects (14 explicitly approved repositories and 4 original website experiments). Approved private projects expose their names, repository metadata and brief summaries; their source code, runtime data and credentials are not copied into this repository.
+The directory lists 18 projects, including five private projects and four experiments from the original site. Private projects have public titles and summaries. Their inventory entries contain only a portfolio ID, language and visibility flag. Older bookmarks are matched locally using a digest of the fragment when JavaScript and Web Crypto are available. Earlier Git revisions retain previously published metadata.
 
 ## Archive preservation
 
-Everything from the original tracked Git tree lives under `archiv/`. The original history and archive migration are preserved. `npm test` compares every archived file against the original commit: 54 files must remain byte-identical and the remaining three permit only explicit path substitutions:
+All 57 original paths live under `archiv/`. The verifier checks 41 files byte for byte against the original commit. Eight pages differ only in their head metadata. Three files include these path repairs, plus head metadata where applicable.
 
 1. RepCounter's Website link now returns to the archived homepage.
 2. Connect's manifest uses relative start, icon and scope paths.
 3. The original service worker registration pointed at a nonexistent root file. It now registers the new `archiv/archive-worker.js` relative to the registration script. That worker only controls the archive, intercepts no requests and caches nothing.
 
+The verifier pins the other five files by checksum. The Card Manager HTML and script render names as text, restrict images to local data and store cards as JSON. Existing lists migrate on the first successful edit. This demo uses unencrypted browser storage and is intended for sample data. Two RepCounter scripts keep settings changes from overwriting the saved count. The Fuel landing page uses local icons and allows its original script by hash.
+
+All pages set a Content Security Policy and suppress referrer information. The archive permits specific legacy inline handlers by hash. Each archive page requests `noindex, nofollow`. Crawlers can read that directive and the archive remains publicly accessible.
+
 The 10 old non-home HTML routes have small redirect stubs. They preserve query parameters and fragments, including hash routing. The 404 page also resolves exact known old file paths. Unknown paths remain 404s. `/` is intentionally the new portfolio; `/archiv/` is the original homepage.
 
-Original placeholder links and externally hosted services are retained inside the archive. Their external availability cannot be restored by moving this repository. In particular, the old `#fun` link points to the navigation itself rather than a dedicated content section, and some historical meal-planning/demo servers were unavailable during the redesign. No new main-portfolio live-demo claim is made for those services.
+The archived Fuel page now points to the public NutriPilot repository and local navigation. References to its retired demo host have been removed. The original `#fun` link still points to the navigation itself.
 
 ## Verification
 

@@ -2,24 +2,29 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Card Manager</title>
-    <script src="script.js"></script>
+    <script src="script.js?v=3" defer></script>
     <link rel="stylesheet" href="style.css"></link>
 </head>
-<body onload="loadData()">
+<body>
     
     <div id="list-container">
         <h1>Card-Manager</h1>
+        <small>Nur Beispieldaten verwenden. Karten werden unverschlüsselt in diesem Browser gespeichert.</small>
+        <p id="card-status" role="status"></p>
         <ul id="card-list">
             <!-- ... -->
             <!-- Here are the Cards of the User -->
             <!-- ... -->
         </ul>
         <div>
-            <button id="new-card-button" onclick="addNewSection()">+</button>
+            <button id="new-card-button" aria-label="Karte hinzufügen">+</button>
         </div>
-        <button id="clear-LS" onclick="clearLS()">Clear LS</button>
+        <button id="clear-LS">Karten löschen</button>
     </div>
 
 </body>

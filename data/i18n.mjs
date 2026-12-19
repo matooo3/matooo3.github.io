@@ -1,4 +1,4 @@
-import { projects } from './projects.mjs';
+import { projectKey, projects } from './projects.mjs';
 import { caseStudies } from './case-studies.mjs';
 
 // German is the editorial source. Both complete HTML pages are generated at
@@ -12,7 +12,7 @@ export const projectTranslations = {
   'matooo3/RepCounter': { description: 'Count repetitions, track workout time and stay focused on your set. One of my first web and Android projects.' },
   "chest-x-ray": {"name": "Zero-Shot Chest X-Ray", "description": "Which findings can vision-language models identify without task-specific training? Comparing BioMedCLIP and MedCLIP with different prompting strategies on chest X-rays.", "detail": "A research project on zero-shot multi-label classification with BioMedCLIP and MedCLIP across CheXpert, NIH ChestX-ray14 and PadChest. We compared positive and negative prompts, LLM-generated descriptions and composed strategies. Evaluation shows that the benefit of a prompt strategy strongly depends on the model and dataset."},
   "agent-ui": {"description": "A central interface for multiple AI agents: projects, chats and agent teams on your own server, accessible in the browser and on Android.", "detail": "Agent UI brings Codex, Claude Code, Grok and Antigravity into one interface. Custom agent profiles, team and group chats, voice input and custom API connections complement project management. The preview remains an illustrative demo with sample content."},
-  'matooo3/card-manager': { description: 'Keep images of fitness, bank and QR cards in custom categories, ready to access on your phone. Stored locally in your browser.' },
+  'matooo3/card-manager': { description: 'A demo for gym passes and QR cards. Name your images, save them locally in your browser and open them again later.' },
   'matooo3/Gem-calculator-coc-': { description: 'Compare magic items: which purchase saves the most time per gem spent?' },
   "zaryar/AquaDefender": {"description": "Survive waves of pirates on an island, collect loot and upgrade your equipment. The goal: build a ship and escape."},
   "hockey-rl": {"name": "Hockey RL Agents", "description": "Developing and training reinforcement learning agents to face other agents in a provided hockey environment. The project concluded with a competition between teams.", "detail": "My contribution to the team: a Soft Actor-Critic (SAC) agent, training against a pool of different opponents and benchmarks to compare models. The trained agent competed against other teams’ agents in the final competition."},
@@ -47,7 +47,7 @@ const translations = new Map(Object.entries({
   "Zeit für eine Pause.": "Time for a break.",
   "Ein Klick. Ein neuer Weg.": "One click. A new path.",
   "Ein ruhiger Start.": "A calmer start.",
-  "Card Manager: Beispielansicht für lokal gespeicherte Fitness-, Bank- und QR-Karten": "Card Manager: sample fitness, bank and QR cards stored on the device",
+  "Card Manager: Beispielansicht für lokal gespeicherte Fitness-, Bibliotheks- und QR-Karten": "Card Manager: sample gym, library and QR cards stored on the device",
   "Fitnesskarte": "Fitness card",
   "Meine Projekte ↗": "My projects ↗",
   "Auf diesem Gerät gespeichert": "Saved on this device",
@@ -195,7 +195,7 @@ for (const [de, en] of Object.entries({
   'MyLifeGraph: Konzeptillustration einer Tagesplanung mit Beispieldaten': 'MyLifeGraph: concept illustration of daily planning with sample data'
 })) translations.set(de, en);
 for (const project of projects) {
-  const english = projectTranslations[project.repo || project.name];
+  const english = projectTranslations[projectKey(project)];
   if (!english) throw new Error(`Missing English project: ${project.name}`);
   for (const field of ['name', 'description', 'detail']) {
     if (project[field] && english[field]) translations.set(project[field], english[field]);

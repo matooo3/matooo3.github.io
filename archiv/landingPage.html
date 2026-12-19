@@ -2,12 +2,15 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G6p8scXRJzWZWhZZ0oEgKUoHE2xTyuVAeouK5e4qe4o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>V&M Fuel - Deine smarte Meal-Plan App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="fuel-icons.css">
   <style>
     * {
       margin: 0;
@@ -706,15 +709,14 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#" class="logo">V&M Fuel</a>
+      <a href="#top" class="logo">V&M Fuel</a>
       <ul class="nav-links">
         <li><a href="#features" class="nav-link">Features</a></li>
-        <li><a href="https://github.com/matooo3/NutriPilot" target="_blank" class="nav-link">Live Demo</a></li>
-        <li><a href="https://github.com/matooo3/NutriPilot" class="nav-link">Download</a></li>
+        <li><a href="https://github.com/matooo3/NutriPilot" target="_blank" rel="noopener noreferrer" class="nav-link">Projekt auf GitHub</a></li>
         <li>
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <div class="theme-toggle-slider">
@@ -731,7 +733,7 @@
     <div class="hero-container">
       <div class="hero-badge">
         <i class="fas fa-rocket"></i>
-        Jetzt verfügbar
+        NutriPilot · Archiv
       </div>
       <h1 class="hero-title">V&M Fuel</h1>
       <p class="hero-subtitle">
@@ -739,13 +741,12 @@
         designed für moderne Lifestyle und optimale Ernährung.
       </p>
       <div class="hero-buttons">
-        <a href="https://github.com/matooo3/NutriPilot" target="_blank" class="btn btn-primary">
-          <i class="fas fa-play"></i>
-          Live Demo starten
+        <a href="https://github.com/matooo3/NutriPilot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fas fa-code"></i>
+          Projekt auf GitHub
         </a>
-        <a href="https://github.com/matooo3/NutriPilot" class="btn btn-secondary">
-          <i class="fas fa-download"></i>
-          App herunterladen
+        <a href="#features" class="btn btn-secondary">
+          Features ansehen
         </a>
       </div>
     </div>
@@ -802,18 +803,17 @@
   <!-- CTA Section -->
   <section class="cta">
     <div class="cta-container">
-      <h2 class="cta-title">Bereit für den nächsten Level?</h2>
+      <h2 class="cta-title">Mehr über NutriPilot</h2>
       <p class="cta-subtitle">
-        Starte noch heute mit V&M Fuel und revolutioniere deine Art zu essen und einzukaufen.
+        Diese Seite zeigt den ursprünglichen Entwurf von V&amp;M Fuel. Den Quellcode findest du auf GitHub.
       </p>
       <div class="cta-buttons">
-        <a href="https://github.com/matooo3/NutriPilot" target="_blank" class="btn btn-white">
-          <i class="fas fa-rocket"></i>
-          Jetzt loslegen
+        <a href="https://github.com/matooo3/NutriPilot" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+          <i class="fas fa-code"></i>
+          Projekt auf GitHub
         </a>
-        <a href="https://github.com/matooo3/NutriPilot" class="btn btn-outline-white">
-          <i class="fas fa-download"></i>
-          App downloaden
+        <a href="../de/#project-matooo3-nutripilot" class="btn btn-outline-white">
+          Zum Portfolio
         </a>
       </div>
     </div>
@@ -824,8 +824,7 @@
     <div class="footer-container">
       <div class="footer-logo">V&M Fuel</div>
       <div class="footer-links">
-        <a href="https://github.com/matooo3/NutriPilot" target="_blank" class="footer-link">Live Demo</a>
-        <a href="https://github.com/matooo3/NutriPilot" class="footer-link">Download</a>
+        <a href="https://github.com/matooo3/NutriPilot" target="_blank" rel="noopener noreferrer" class="footer-link">Projekt auf GitHub</a>
         <a href="#features" class="footer-link">Features</a>
       </div>
       <div class="footer-copyright">

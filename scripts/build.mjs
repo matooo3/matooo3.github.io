@@ -5,20 +5,36 @@ import { createHash } from 'node:crypto';
 const assetVersion = path => createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 10);
 import { caseStudies } from '../data/case-studies.mjs';
 import { extraVisual } from '../data/visuals.mjs';
-import { projects, categoryLabels } from '../data/projects.mjs';
+import { projects, projectKey, categoryLabels } from '../data/projects.mjs';
 import { englishHtml, languageSwitcher, projectTranslations } from '../data/i18n.mjs';
 
 const baseCommit = '5d140cc95c52a65fbb990067e89a4696da4ee907';
 const snapshot = JSON.parse(readFileSync('data/repositories.json', 'utf8'));
-const repoMap = new Map(snapshot.repositories.map(repo => [repo.name, repo]));
+const repoMap = new Map(snapshot.repositories.map(repo => [repo.id || repo.name, repo]));
 for (const project of projects) {
-  if (project.repo && !repoMap.has(project.repo)) throw new Error(`Missing repository: ${project.repo}`);
-  if (project.repo) project.private = repoMap.get(project.repo).private;
+  if (!project.repo && !project.private) continue;
+  const repository = repoMap.get(projectKey(project));
+  if (repository?.private !== Boolean(project.private)) throw new Error(`Review repository visibility for ${project.name}`);
+  if (project.private && (!project.id || project.repo || repository.name || repository.url)) {
+    throw new Error(`Use only a public project ID for ${project.name}`);
+  }
 }
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const icon = (name, cls = '') => `<span class="icon ${cls}" aria-hidden="true" style="--icon:url('assets/icons/${name}.svg')"></span>`;
-const slug = project => (project.repo || project.name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const anchor = (url, text, cls = '') => `<a class="${cls}" href="${esc(url)}"${url.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
+const slug = project => projectKey(project).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function searchText(project) {
+  const translations = projectTranslations[projectKey(project)];
+  return esc([project.name, project.repo || '', project.description, ...project.tags, ...Object.values(translations)].join(' ').toLowerCase());
+}
+function anchor(url, text, cls = '') {
+  const external = url.startsWith('https://');
+  const target = new URL(url, 'https://matooo3.github.io/');
+  if (target.protocol !== 'https:' || target.username || target.password ||
+      (!external && (!url.startsWith('archiv/') || !target.pathname.startsWith('/archiv/')))) {
+    throw new Error(`Invalid project link: ${url}`);
+  }
+  return `<a class="${cls}" href="${esc(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
+}
 const tags = project => project.tags.map(tag => `<span>${esc(tag)}</span>`).join('');
 function actions(project) {
   const links = [];
@@ -29,7 +45,7 @@ function actions(project) {
   return links.join('');
 }
 function caseStudy(project) {
-  const study = caseStudies[project.repo];
+  const study = caseStudies[projectKey(project)];
   return study ? `<section class="case-study" aria-label="Projekt im Fokus"><h4>Projekt im Fokus</h4><dl>${study.de.map(([label, text]) => `<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl></section>` : '';
 }
 function visual(project) {
@@ -47,16 +63,20 @@ const featuredCards = featuredProjects.map((project, index) => `<article class="
 </article>`);
 const featured = featuredCards.slice(0, 4).join('');
 const additionalFeatured = featuredCards.slice(4).join('');
-const rows = projects.map((project, index) => `<details class="project-row" id="project-${slug(project)}" data-category="${project.category}" data-search="${esc([project.name, project.repo || '', project.description, ...project.tags, ...Object.values(projectTranslations[project.repo || project.name])].join(' ').toLowerCase())}">
+const rows = projects.map((project, index) => `<details class="project-row" id="project-${slug(project)}" data-category="${project.category}" data-search="${searchText(project)}">
   <summary><span class="row-number">${String(index + 1).padStart(2, '0')}</span><span class="row-name">${esc(project.name)}${project.private ? '<small>Privat</small>' : ''}</span><span class="row-category">${esc(categoryLabels[project.category])}</span><span class="row-tech">${esc(project.tags[0])}</span>${icon('arrow-down', 'row-arrow')}</summary>
-  <div class="row-detail">${caseStudies[project.repo] ? caseStudy(project) : `<p>${esc(project.detail || project.description)}</p>`}<div class="tags">${tags(project)}</div><div class="project-actions">${actions(project)}</div></div>
+  <div class="row-detail">${caseStudy(project) || `<p>${esc(project.detail || project.description)}</p>`}<div class="tags">${tags(project)}</div><div class="project-actions">${actions(project)}</div></div>
 </details>`).join('');
 const filters = Object.entries(categoryLabels).map(([id, label]) => `<button type="button" class="filter${id === 'all' ? ' active' : ''}" data-filter="${id}" aria-pressed="${id === 'all'}">${label}</button>`).join('');
 
+// GitHub Pages serves static files. Put the policy before the first resource.
+// The visuals use style attributes for local icons and animation variables.
+const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">`;
 const html = `<!doctype html>
 <html lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  ${policy}
   <title>Matze — Software, KI & gute Ideen.</title>
   <meta name="description" content="Ich bin Matze. Ich entwickle Apps, erkunde künstliche Intelligenz und mache aus Neugier eigene Projekte. Entdecke mein Portfolio und die ursprüngliche Website im Archiv.">
   <meta name="theme-color" content="#191c19"><meta name="color-scheme" content="dark light">
@@ -114,11 +134,11 @@ writeFileSync('de/index.html', german.replaceAll('href="/projects/"', 'href="/de
 
 // Standalone visual gallery; the home page and its project directory stay intact.
 const galleryProjects = [...projects].sort((a,b) => (a.featureOrder || 100) - (b.featureOrder || 100));
-const galleryCards = galleryProjects.map((project,index) => `<article class="featured-project gallery-card" id="project-${slug(project)}" data-category="${project.category}" data-search="${esc([project.name,project.repo || '',project.description,...project.tags,...Object.values(projectTranslations[project.repo || project.name])].join(' ').toLowerCase())}" aria-labelledby="gallery-${slug(project)}">
+const galleryCards = galleryProjects.map((project,index) => `<article class="featured-project gallery-card" id="project-${slug(project)}" data-category="${project.category}" data-search="${searchText(project)}" aria-labelledby="gallery-${slug(project)}">
   ${visual(project)}
   <div class="project-heading"><div><span class="eyebrow">${String(index+1).padStart(2,'0')} / ${esc(categoryLabels[project.category])}</span><h3 id="gallery-${slug(project)}">${esc(project.name)}</h3></div></div>
   <p>${esc(project.description)}</p><div class="tags">${tags(project)}</div>
-  ${project.detail ? `<details class="gallery-detail"><summary>Mehr zum Projekt ${icon('arrow-down')}</summary>${caseStudies[project.repo] ? caseStudy(project) : `<p>${esc(project.detail)}</p>`}</details>` : ''}
+  ${project.detail ? `<details class="gallery-detail"><summary>Mehr zum Projekt ${icon('arrow-down')}</summary>${caseStudy(project) || `<p>${esc(project.detail)}</p>`}</details>` : ''}
   <div class="project-actions">${actions(project)}</div>
 </article>`).join('');
 const galleryMain = `<main id="main" class="gallery-main wrap"><section class="gallery-intro" aria-labelledby="gallery-title"><a class="text-link gallery-back" href="/"><span aria-hidden="true">←</span> <span>Zur Startseite</span></a><p class="eyebrow">PROJEKTGALERIE</p><h1 id="gallery-title">Alle Ideen. Ein Überblick.</h1><div class="gallery-intro-bottom"><p>Apps, Forschung und kleine Experimente — alle Projekte als visuelle Sammlung.</p><a class="text-link" href="/#alle-projekte">Zur Projektliste ${icon('arrow-down')}</a></div></section>
@@ -146,8 +166,14 @@ const redirects = [];
 for (const path of oldFiles.filter(file => file.endsWith('.html') && file !== 'index.html')) {
   const target = relative(dirname(path), `archiv/${path}`).replaceAll('\\', '/');
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zur alten Version</title><meta name="robots" content="noindex"><link rel="canonical" href="https://matooo3.github.io/archiv/${path}"></head><body><p>Die ursprüngliche Seite ist jetzt im Archiv. <a id="archive-target" href="${target}">Alte Version öffnen</a></p><script src="${relative(dirname(path), 'legacy-redirect.js').replaceAll('\\', '/')}"></script></body></html>\n`);
+  writeFileSync(path, `<!doctype html><html lang="de"><head><meta charset="utf-8">${policy}<meta name="viewport" content="width=device-width,initial-scale=1"><title>Zur alten Version</title><meta name="robots" content="noindex"><link rel="canonical" href="https://matooo3.github.io/archiv/${path}"></head><body><p>Die ursprüngliche Seite ist jetzt im Archiv. <a id="archive-target" href="${target}">Alte Version öffnen</a></p><script src="${relative(dirname(path), 'legacy-redirect.js').replaceAll('\\', '/')}"></script></body></html>\n`);
   redirects.push({ from: path, to: `archiv/${path}` });
 }
-writeFileSync('data/archive-manifest.json', JSON.stringify({ baseCommit, originalFileCount: oldFiles.length, originalFiles: oldFiles, redirects, allowedChanges: ['RepCounter/settings.html', 'connect/manifest.json', 'serviceworker.js'], addedHelpers: ['archive-worker.js'] }, null, 2) + '\n');
+const allowedChanges = oldFiles.filter(path => path.endsWith('.html') ||
+  ['connect/manifest.json', 'serviceworker.js', 'card-manager/script.js',
+   'RepCounter/scripts/storage.js', 'RepCounter/scripts/script.js'].includes(path));
+const addedHelpers = ['archive-worker.js', 'fuel-icons.css'];
+writeFileSync('data/archive-manifest.json', JSON.stringify({
+  baseCommit, originalFileCount: oldFiles.length, originalFiles: oldFiles, redirects, allowedChanges, addedHelpers
+}, null, 2) + '\n');
 console.log(`Built ${projects.length} projects and ${redirects.length} legacy redirects.`);

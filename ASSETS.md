@@ -7,7 +7,7 @@
 - `assets/fonts/manrope-latin.woff2`: Manrope variable font from Google Fonts, SIL Open Font License; license in `assets/fonts/OFL.txt`.
 - `assets/icons/*.svg`: Phosphor regular icons, MIT license in `assets/icons/LICENSE`. `archive-box.svg` is the official Phosphor `archive.svg` with a local filename alias. The source paths are otherwise unchanged.
 
-All visible images, fonts and icons on the new portfolio are served locally. Archived third-party references remain as originally authored.
+All visible images, fonts and icons on the new portfolio are served locally. The archived Fuel page uses local icons. Fuel and Connect retain their Google Fonts stylesheets.
 
 
 ## Expanded gallery (local preview)

@@ -4,28 +4,26 @@ document.addEventListener('DOMContentLoaded', function() {
     loadCounterData();
 });
 
+// Only an explicit change on the counter page may write the repetition count.
+function updateCounter(value) {
+    counter = value;
+    document.getElementById('reps').textContent = counter;
+    localStorage.setItem('counter', counter);
+}
+
 function inc(times) {
     playClickAudio();
-    counter = counter + times;
-    reps.innerHTML = counter;
-    saveSettings();
+    updateCounter(counter + times);
 }
 
 function dec(times) {
     playClickAudio();
-    if(counter - times > -1){
-        counter = counter - times;
-        
-        reps.innerHTML = counter;
-    }
-    saveSettings();
+    if (counter >= times) updateCounter(counter - times);
 }
 
 function resetCounter(){
     playClickAudio();
-    counter = 0;
-    reps.innerHTML = counter;
-    saveSettings();
+    updateCounter(0);
 }
 
 // TIMER ------
@@ -87,12 +85,13 @@ function handleClick(element, f) {
     setTimeout(function() {
         element.classList.remove("active");
     }, 1000);
-    f();
+    // The original inline handlers may already have run the action.
+    if (typeof f === 'function') f();
 }
 
 function multipleFunctions(functionList) {
     for (const func of functionList) {
-        func();
+        if (typeof func === 'function') func();
     }
 }
 

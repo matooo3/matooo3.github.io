@@ -103,11 +103,25 @@
     }
   ],
   "allowedChanges": [
+    "Egg/index.html",
+    "RepCounter/index.html",
+    "RepCounter/scripts/script.js",
+    "RepCounter/scripts/storage.js",
     "RepCounter/settings.html",
+    "Uni/uni.html",
+    "card-manager/index.html",
+    "card-manager/script.js",
+    "connect/index.html",
     "connect/manifest.json",
-    "serviceworker.js"
+    "gemCalculator/index.html",
+    "index.html",
+    "landingPage.html",
+    "routing-example/index.html",
+    "serviceworker.js",
+    "startingPage.html"
   ],
   "addedHelpers": [
-    "archive-worker.js"
+    "archive-worker.js",
+    "fuel-icons.css"
   ]
 }
